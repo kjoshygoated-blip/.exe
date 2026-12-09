@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Jason Engine</title>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script>window.APPDIR = __dirname;</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:grid;grid-template-rows:46px 1fr 22px;background:#1b1d22;color:#ddd;font:13px Segoe UI,sans-serif}
+#top{display:flex;gap:6px;align-items:center;padding:0 8px;background:#14161a;border-bottom:1px solid #000}
+button{background:#2d3139;color:#eee;border:1px solid #444;border-radius:4px;padding:6px 10px;cursor:pointer}
+button:hover{background:#3b414c}
+#play{background:#2c7a3f}#export{background:#a8552a}
+input,select,textarea{background:#262a31;color:#eee;border:1px solid #444;border-radius:3px;padding:4px;width:100%}
+#main{display:grid;grid-template-columns:220px 1fr 310px;min-height:0}
+#left,#right{background:#20232a;overflow:auto;padding:8px}
+#left{border-right:1px solid #000}#right{border-left:1px solid #000}
+#vp{position:relative;min-width:0;overflow:hidden}
+.item{padding:5px 8px;border-radius:3px;cursor:pointer}.item:hover{background:#2d3139}.item.sel{background:#34507a}
+label{display:block;margin:7px 0 2px;color:#9aa}label.chk{color:#ddd}label.chk input{width:auto}
+.r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
+h4{margin:6px 0;color:#fff}.hint{color:#888}
+textarea{height:210px;font:12px Consolas,monospace;white-space:pre}
+#status{background:#14161a;padding:3px 10px;color:#9a9}
+.sep{width:1px;height:24px;background:#444;margin:0 4px}
+</style></head><body>
+<div id="top">
+  <b style="margin-right:6px">⚙ Jason Engine</b>
+  <input id="gname" style="width:140px" title="Game name (= .exe name)">
+  <button id="new">New</button><button id="open">Open</button><button id="save">Save</button><span class="sep"></span>
+  <button id="imp">⬆ Import FBX</button><button id="mx2" style="background:#6b3fa0">🌐 Mixamo</button>
+  <span class="sep"></span>
+  <button id="mT">Move (W)</button><button id="mR">Rotate (E)</button><button id="mS">Scale (R)</button>
+  <span class="sep"></span>
+  Sky <input type="color" id="sky" style="width:36px;padding:0">
+  <span style="flex:1"></span>
+  <button id="play">▶ Play</button><button id="export">📦 Export .exe</button>
+</div>
+<div id="main">
+  <div id="left"><div style="display:flex;gap:4px;margin-bottom:6px"><button id="dup">Duplicate</button><button id="del">Delete</button></div><div id="list"></div></div>
+  <div id="vp"></div>
+  <div id="right"><div id="insp"></div></div>
+</div>
+<div id="status">Ready. Right-drag = orbit, middle/scroll = pan/zoom, click object to select. F12 = dev tools.</div>
+<script type="module" src="editor.js"></script>
+</body></html>
